@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>李志光 - Web3 & 区块链专家简历</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4e54c8;
+            --secondary: #8f94fb;
+            --accent: #00bcd4;
+            --blockchain: #3bb78f;
+            --dark: #12192c;
+            --light: #f8f9fa;
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            background: rgba(18, 25, 44, 0.9);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(78, 84, 200, 0.3);
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient);
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, var(--secondary), var(--accent), var(--blockchain));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .title {
+            font-size: 1.8rem;
+            color: var(--accent);
+            margin-bottom: 25px;
+            font-weight: 300;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-top: 25px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .contact-item i {
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+        
+        .section {
+            background: rgba(18, 25, 44, 0.9);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(78, 84, 200, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--accent);
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .section-title i {
+            color: var(--accent);
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .skill {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .skill:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .skill-blockchain {
+            background: linear-gradient(to right, var(--blockchain), #30cfd0);
+        }
+        
+        .timeline {
+            position: relative;
+            margin-left: 20px;
+            padding-left: 30px;
+            border-left: 3px solid var(--accent);
+        }
+        
+        .timeline-item {
+            margin-bottom: 40px;
+            position: relative;
+            padding: 20px;
+            background: rgba(30, 40, 70, 0.5);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .timeline-item:hover {
+            background: rgba(30, 40, 70, 0.8);
+            transform: translateX(5px);
+        }
+        
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -40px;
+            top: 25px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 10px var(--accent);
+        }
+        
+        .timeline-date {
+            color: var(--accent);
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .timeline-title {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+        
+        .timeline-subtitle {
+            font-style: italic;
+            margin-bottom: 15px;
+            color: #ccc;
+        }
+        
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+        
+        .project-card {
+            background: linear-gradient(145deg, rgba(30, 40, 70, 0.7), rgba(18, 25, 44, 0.9));
+            border-radius: 15px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(78, 84, 200, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .project-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient);
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        .project-title {
+            font-size: 1.4rem;
+            color: var(--accent);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .project-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            padding: 8px 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+        }
+        
+        .project-link:hover {
+            color: var(--accent);
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+        
+        .floating-icons {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .floating-icon {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.05);
+            font-size: 2.5rem;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(10deg);
+            }
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+            color: #ccc;
+            font-size: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .blockchain-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--gradient);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .title {
+                font-size: 1.4rem;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+            
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section {
+                padding: 25px;
+            }
+        }
+        
+        /* Web3元素样式 */
+        .crypto-animation {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: -2;
+        }
+        
+        .blockchain-node {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            box-shadow: 0 0 15px var(--accent);
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(0, 188, 212, 0.7);
+            }
+            
+            70% {
+                transform: scale(1);
+                box-shadow: 0 0 0 15px rgba(0, 188, 212, 0);
+            }
+            
+            100% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(0, 188, 212, 0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="crypto-animation" id="cryptoAnimation"></div>
+    <div class="floating-icons">
+        <div class="floating-icon" style="top: 15%; left: 5%;"><i class="fab fa-ethereum"></i></div>
+        <div class="floating-icon" style="top: 65%; left: 7%;"><i class="fas fa-link"></i></div>
+        <div class="floating-icon" style="top: 25%; right: 10%;"><i class="fas fa-coins"></i></div>
+        <div class="floating-icon" style="top: 75%; right: 5%;"><i class="fas fa-server"></i></div>
+        <div class="floating-icon" style="top: 45%; left: 10%;"><i class="fab fa-bitcoin"></i></div>
+        <div class="floating-icon" style="top: 55%; right: 15%;"><i class="fas fa-database"></i></div>
+    </div>
+    
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1>李志光</h1>
+                <div class="title">Web3 & 区块链技术专家 | 全栈架构师</div>
+                <p>16年Java开发经验 | 10年系统架构经验 | 5年区块链项目经验</p>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>13800138000</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>lizhiguang@example.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>深圳市</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <section class="section">
+            <h2 class="section-title"><i class="fas fa-star"></i> 个人优势</h2>
+            <ul>
+                <li>拥有十六年Java领域软件开发经验，技术功底扎实</li>
+                <li>十年以上系统分析、架构搭建及软件设计经验，能够独立承担复杂系统的设计与实施</li>
+                <li>八年项目管理经验，擅长团队协作与项目推进，确保项目按时高质完成</li>
+                <li>五年区块链项目实战经验，熟悉智能合约、区块链对接服务</li>
+                <li>精通多种关键技术和工具，包括但不限于SpringCloud、Springboot、Dubbo、RabbitMQ及MySQL，熟悉分布式系统和微服务架构</li>
+                <li>成功参与并管理过多个千万用户级别的重大项目，具备丰富的项目实施和团队领导经验</li>
+            </ul>
+            
+            <div class="skills">
+                <div class="skill skill-blockchain"><i class="fab fa-ethereum"></i> 区块链开发</div>
+                <div class="skill"><i class="fas fa-code"></i> Java</div>
+                <div class="skill"><i class="fas fa-project-diagram"></i> 微服务架构</div>
+                <div class="skill"><i class="fas fa-database"></i> 分布式系统</div>
+                <div class="skill"><i class="fas fa-bolt"></i> 高并发编程</div>
+                <div class="skill"><i class="fas fa-cloud"></i> Spring Cloud</div>
+                <div class="skill"><i class="fas fa-server"></i> Docker & Kubernetes</div>
+                <div class="skill"><i class="fas fa-coins"></i> NFT交易所</div>
+                <div class="skill"><i class="fas fa-wallet"></i> 数字钱包</div>
+                <div class="skill"><i class="fas fa-brain"></i> AI集成</div>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title"><i class="fas fa-briefcase"></i> 工作经历</h2>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">2024.06 - 2025.05</div>
+                    <div class="timeline-title">技术负责人</div>
+                    <div class="timeline-subtitle">深圳星凌科技有限公司</div>
+                    <p>创业阶段，参与区块链项目spacemesh、zippychain、ALeo、io.net的节点部署和测试计划。</p>
+                    <p>研究AI服务器，熟练使用和私有化部署deepseekR1满血版，熟练使用vllm、ollama、ragflow构建企业AI大模型和私有库。</p>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">2022.06 - 2024.06</div>
+                    <div class="timeline-title">技术经理</div>
+                    <div class="timeline-subtitle">数普科技（深圳）有限公司</div>
+                    <p>负责管理、组织开发团队，带领团队完成研发目标，确保线上产品稳定运行，提升团队开发效率。</p>
+                    <p>负责制定产品的总体设计技术方案，搭建技术架构，参与业务流程制定和建模。</p>
+                    <p>负责组织和编制公司技术发展规划，包括近期技术和长远技术发展方向。</p>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">2019.06 - 2022.06</div>
+                    <div class="timeline-title">架构师</div>
+                    <div class="timeline-subtitle">深圳兆日科技股份有限公司</div>
+                    <p>负责银企通产品架构设计，标书、ppt、概要设计、详细设计等技术文档编写。</p>
+                    <p>负责各商业银行银企通产品技术架构支持和技术方案落地。</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title"><i class="fas fa-code-branch"></i> 项目经历</h2>
+            
+            <div class="project-grid">
+                <div class="project-card">
+                    <div class="blockchain-badge">Web3</div>
+                    <h3 class="project-title"><i class="fas fa-shopping-cart"></i> 区块链交易所</h3>
+                    <p>2018年参与建设的中心化交易所，使用Spring Boot, Zookeeper, Dubbo, Redis, MySQL, Vue等技术。</p>
+                    <p>实现模块包含链上账户管理、现货合约交易管理、撮合交易管理、链上资产管理、风控管理、订单管理、K线管理等。</p>
+                    <p>上线三个月拥有全球5万用户，期间没有发生网络拥挤和资产丢失的情况。</p>
+                </div>
+                
+                <div class="project-card">
+                    <div class="blockchain-badge">NFT</div>
+                    <h3 class="project-title"><i class="fas fa-gem"></i> NFT交易所</h3>
+                    <p>基于多链的数字资产交易平台，支持数字资产铸造、交易及跨链转移。</p>
+                    <p>集成智能合约，实现NFT资产确权、交易行为上链及去中心化运营。</p>
+                </div>
+                
+                <div class="project-card">
+                    <div class="blockchain-badge">多链</div>
+                    <h3 class="project-title"><i class="fas fa-coins"></i> 多链铸造平台</h3>
+                    <p>支持30+公链/联盟链的数字资产铸造与跨链交换。</p>
+                    <p>设计统一的智能合约接口，简化不同链之间的交互和资产交换。</p>
+                </div>
+                
+                <div class="project-card">
+                    <div class="blockchain-badge">钱包</div>
+                    <h3 class="project-title"><i class="fas fa-wallet"></i> 社区数字资产钱包</h3>
+                    <p>包括数字藏品聚合、藏品信息收集、公链联盟链浏览器和藏品信息匹配。</p>
+                    <p>利用大数据处理技术收集和处理各平台的藏品发布及交易信息。</p>
+                    <div class="project-links">
+                        <a href="https://gitee.com/onlychain/shoop" class="project-link" target="_blank">
+                            <i class="fab fa-github"></i> 项目源码
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="blockchain-badge">TRON</div>
+                    <h3 class="project-title"><i class="fas fa-certificate"></i> RHEA营销转盘系统</h3>
+                    <p>基于Tron链的营销转盘系统，实现用户互动和奖励机制。</p>
+                    <p>采用智能合约确保透明公正的抽奖机制，所有交易记录在区块链上可查。</p>
+                    <div class="project-links">
+                        <a href="https://v2.rheachain.org/bigTurntable/#/" class="project-link" target="_blank">
+                            <i class="fas fa-external-link-alt"></i> 查看项目
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="blockchain-badge">隐私</div>
+                    <h3 class="project-title"><i class="fas fa-shield-alt"></i> 去中心化隐私存储平台</h3>
+                    <p>采用去中心化存储架构，存储数据可加密，采用零知识证明的技术方案。</p>
+                    <p>交易时用户的隐私数据只有在同意授权后才能被最小化程度地解密使用。</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title"><i class="fas fa-graduation-cap"></i> 教育背景</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">2002 - 2006</div>
+                    <div class="timeline-title">本科 - 计算机科学与技术</div>
+                    <div class="timeline-subtitle">华南师范大学</div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title"><i class="fas fa-certificate"></i> 资格证书</h2>
+            <div class="skills">
+                <div class="skill"><i class="fas fa-certificate"></i> 软件设计师</div>
+                <div class="skill"><i class="fas fa-certificate"></i> 大学英语四级</div>
+                <div class="skill"><i class="fas fa-certificate"></i> 区块链应用操作员</div>
+            </div>
+        </section>
+        
+        <footer>
+            <p>© 2025 李志光 - Web3 & 区块链专家</p>
+            <p>感谢您花时间阅读我的简历，期待与您合作！</p>
+        </footer>
+    </div>
+
+    <script>
+        // 添加区块链节点动画
+        document.addEventListener('DOMContentLoaded', function() {
+            const cryptoAnimation = document.getElementById('cryptoAnimation');
+            const nodes = [];
+            
+            // 创建区块链节点
+            for (let i = 0; i < 15; i++) {
+                const node = document.createElement('div');
+                node.classList.add('blockchain-node', 'pulse');
+                node.style.left = `${Math.random() * 100}%`;
+                node.style.top = `${Math.random() * 100}%`;
+                node.style.animationDelay = `${Math.random() * 2}s`;
+                cryptoAnimation.appendChild(node);
+                nodes.push(node);
+            }
+            
+            // 添加浮动图标的动画效果
+            const floatingIcons = document.querySelectorAll('.floating-icon');
+            floatingIcons.forEach(icon => {
+                const randomX = (Math.random() - 0.5) * 20;
+                const randomY = (Math.random() - 0.5) * 20;
+                const randomDelay = Math.random() * 5;
+                const randomDuration = 10 + Math.random() * 20;
+                
+                icon.style.transform = `translate(${randomX}px, ${randomY}px)`;
+                icon.style.animation = `float ${randomDuration}s ease-in-out ${randomDelay}s infinite alternate`;
+            });
+        });
+    </script>
+</body>
+</html>
